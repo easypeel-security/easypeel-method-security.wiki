@@ -1,1 +1,2 @@
-Welcome to the easypeel-method-security wiki!
+index
+- [How To Use](howto)
