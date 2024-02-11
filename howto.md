@@ -1,1 +1,1 @@
-- @MethodBan
+- [@MethodBan](methodBan)
