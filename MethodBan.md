@@ -12,6 +12,9 @@ public String hello() {
   return "Hello World!";
 }
 ````
+
+> Once a `same IP` accesses an API `3 times` within `10 seconds`, they are prevented from accessing the same API for `1000 banSeconds`.
+
 ## IP & User based ban :
 When utilizing public networks, users may experience unexpected blocking. To mitigate this, additionalFilter narrows down the targets of IP-based blocking.
 
@@ -29,13 +32,31 @@ Here's an example usage:
 
 An example usage is as follows
 ```java
+
 @PostMapping("/")
 @MethodBan(times = 3, seconds = 10, banSeconds = 1000,
-    additionalFilter = @ParameterFilter(name = "enterpriseUser"))
-public void createPost(
+    banMessage = "You're writing too fast. Please try again later.",
+    additionalFilter = @ParameterFilter(name = "enterpriseUser")) // this
+public void createJobPosting(
     @CurrentUser EnterpriseUserAccount enterpriseUser) {
+  // ... 
 
 }
 ```
 
 > Note: The toString() or hashCode of the parameter object utilized in ParameterFilter should be uniquely override based on your business requirements.
+
+## Catch Exception
+
+```java
+@RestControllerAdvice
+public class ExceptionHandler {
+
+  @ExceptionHandler(BanException.class)
+  public void handleBanException(BanException e) {
+  // ... do customize response
+    
+  }
+
+}
+```
