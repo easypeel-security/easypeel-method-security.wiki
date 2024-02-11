@@ -15,7 +15,7 @@ public String hello() {
 ## IP & User based ban :
 When utilizing public networks, users may experience unexpected blocking. To mitigate this, additionalFilter narrows down the targets of IP-based blocking.
 
-The MethodBan will act on the intersection of the IP and the argument value of the parameter specified in additionalFilter.
+The MethodBan will act on the IP with the argument value of the parameter specified in additionalFilter.
 
 An example of usage is as follows:
 
