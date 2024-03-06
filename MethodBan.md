@@ -46,7 +46,7 @@ public void createJobPosting(
 
 > Note: The toString() or hashCode of the parameter object utilized in ParameterFilter should be uniquely override based on your business requirements.
 
-## Catch Exception
+## Customize exception response
 
 ```java
 @RestControllerAdvice
